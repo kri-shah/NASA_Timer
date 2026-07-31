@@ -15,8 +15,9 @@ body,
 body {
   background: #05070d;
   color: #f2f4f8;
-  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica,
-    sans-serif;
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Inter',
+    'Segoe UI', Helvetica, sans-serif;
+  letter-spacing: 0.04em;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -105,8 +106,8 @@ body {
 .clock,
 .editor {
   font-size: clamp(72px, 16vw, 148px);
-  font-weight: 200;
-  letter-spacing: 0.02em;
+  font-weight: 300;
+  letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
   text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
@@ -117,7 +118,7 @@ body {
   align-items: center;
 }
 .editor input {
-  width: 2.1ch;
+  width: 2.4ch;
   border: none;
   background: transparent;
   color: inherit;
@@ -140,9 +141,10 @@ body {
 
 .status {
   font-size: 13px;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: rgba(242, 244, 248, 0.5);
+  line-height: 1.7;
   max-width: 34ch;
   min-height: 1em;
   transition: color 0.4s ease;
@@ -166,7 +168,7 @@ body {
   color: #f2f4f8;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
@@ -184,7 +186,7 @@ body {
   background: none;
   color: rgba(242, 244, 248, 0.45);
   font-size: 13px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   cursor: pointer;
   transition: color 0.25s ease;
@@ -208,11 +210,12 @@ body {
 }
 .caption .t {
   font-size: 14px;
+  line-height: 1.6;
   color: rgba(242, 244, 248, 0.9);
 }
 .caption .d {
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: rgba(242, 244, 248, 0.4);
 }
