@@ -1,0 +1,238 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #05070d;
+  color: #f2f4f8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.app {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- starfield (visible before photos load) ---------- */
+.stars {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 60%, #dbe4ff, transparent),
+    radial-gradient(1px 1px at 15% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 45%, #cfd8ff, transparent),
+    radial-gradient(1px 1px at 92% 88%, #fff, transparent),
+    radial-gradient(1px 1px at 33% 12%, #fff, transparent);
+  opacity: 0.55;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.7;
+  }
+}
+
+/* ---------- photo gallery ---------- */
+.gallery,
+.scrim {
+  position: absolute;
+  inset: 0;
+}
+.frame {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 2.2s ease, transform 9s linear;
+}
+.frame.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Dark wash keeps the numerals readable; it lifts when the timer completes. */
+.scrim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 7, 13, 0.62) 0%,
+    rgba(5, 7, 13, 0.82) 100%
+  );
+  transition: background 1.6s ease;
+}
+.app.done .scrim {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 7, 13, 0.12) 0%,
+    rgba(5, 7, 13, 0.55) 100%
+  );
+}
+
+/* ---------- center stack ---------- */
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+  padding: 24px;
+}
+
+.clock,
+.editor {
+  font-size: clamp(72px, 16vw, 148px);
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 2px 40px rgba(0, 0, 0, 0.6);
+}
+
+.editor {
+  display: flex;
+  align-items: center;
+}
+.editor input {
+  width: 2.1ch;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  padding: 0;
+  outline: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 0.25s ease;
+}
+.editor input:hover,
+.editor input:focus {
+  border-color: rgba(255, 255, 255, 0.55);
+}
+.editor .colon {
+  opacity: 0.35;
+  padding: 0 0.06em;
+}
+
+.status {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 248, 0.5);
+  max-width: 34ch;
+  min-height: 1em;
+  transition: color 0.4s ease;
+}
+.app.done .status {
+  color: rgba(242, 244, 248, 0.85);
+}
+
+/* ---------- actions ---------- */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 4px;
+}
+.go {
+  padding: 13px 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #f2f4f8;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+.go:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.go:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.link {
+  border: none;
+  background: none;
+  color: rgba(242, 244, 248, 0.45);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+.link:hover {
+  color: #f2f4f8;
+}
+
+/* ---------- caption ---------- */
+.caption {
+  position: absolute;
+  left: 32px;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  max-width: 42ch;
+  animation: fade 1.2s ease;
+}
+.caption .t {
+  font-size: 14px;
+  color: rgba(242, 244, 248, 0.9);
+}
+.caption .d {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 244, 248, 0.4);
+}
+.caption.err {
+  color: rgba(242, 244, 248, 0.4);
+  font-size: 12px;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .caption {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+}
